@@ -5,6 +5,16 @@ import { useGoogleLogin } from '@react-oauth/google';
 import Dashboard from './app/Dashboard';
 import Profile from './app/Profile';
 import AccountHub from './app/AccountHub';
+import {
+  
+  Moon,
+  RefreshCw,
+  TrendingUp,
+  Sparkles,
+  Receipt,
+  Users,
+} from 'lucide-react';
+
 
 // 1. Shared Navigation
 function Navbar() {
@@ -415,7 +425,7 @@ const Home = () => {
                 </div>
               </div>
             </div>
-
+     
           </div>
         </div>
       </div>
@@ -443,6 +453,235 @@ const Home = () => {
           </div>
         </div>
       </div>
+            {/* High-Conversion Capabilities Grid */}
+      <section className="bg-slate-50 py-24 border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center mb-16">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
+              Built for High-Growth Businesses
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+              Everything you need to turn chat inquiries into predictable profit.
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-slate-600">
+              One unified B2B workspace connecting your WhatsApp and Instagram conversations directly to your bottom line.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              {
+                title: '24/7 After-Hours Lead Capture',
+                description:
+                  'Automatically responds to incoming WhatsApp and Instagram DMs within seconds while you sleep—qualifying buyer intent before prospects move on to competitors.',
+                tag: 'Instant Response',
+                accent: 'orange',
+                icon: Moon,
+              },
+              {
+                title: 'Smart Follow-Up & Pipeline Recovery',
+                description:
+                  'Tracks every unbooked conversation in a live recovery queue and triggers timely follow-ups so high-ticket quotes and bulk orders never slip through the cracks.',
+                tag: 'Zero Dropped Leads',
+                accent: 'blue',
+                icon: RefreshCw,
+              },
+              {
+                title: 'Real-Time Profit & Loss Trajectory',
+                description:
+                  'Calculates your gross revenue, operating expenses, and net profit margin on every logged entry—warning you immediately if spending starts outpacing sales.',
+                tag: 'Live Margin Pulse',
+                accent: 'blue',
+                icon: TrendingUp,
+              },
+              {
+                title: 'AI-Powered Strategic Business Moves',
+                description:
+                  'Analyzes order velocity, ad spend, and inquiry patterns to surface clear recommendations—telling you when to scale campaigns, follow up, or protect margins.',
+                tag: 'Decision Engine',
+                accent: 'orange',
+                icon: Sparkles,
+              },
+              {
+                title: 'Unified Transaction & Cash-Flow Ledger',
+                description:
+                  'Replaces scattered notebooks and chat receipts with one searchable ledger that logs sales and expenses across WhatsApp, Instagram, ads, and dispatch in real time.',
+                tag: 'Clean Books',
+                accent: 'blue',
+                icon: Receipt,
+              },
+              {
+                title: 'Multi-Seat Team Workspace & Roles',
+                description:
+                  'Lets founders invite sales closers and operations staff into one shared company workspace with distinct permissions—keeping your team aligned without sharing personal phones.',
+                tag: 'B2B Collaboration',
+                accent: 'orange',
+                icon: Users,
+              },
+            ].map((feature) => {
+              const Icon = feature.icon;
+              const isOrange = feature.accent === 'orange';
+              return (
+                <div
+                  key={feature.title}
+                  className="bg-white rounded-2xl p-7 border border-slate-200 hover:border-blue-700/60 shadow-2xs hover:shadow-md transition flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <div
+                        className={`w-11 h-11 rounded-xl flex items-center justify-center ${
+                          isOrange
+                            ? 'bg-orange-50 text-orange-600 border border-orange-200/70'
+                            : 'bg-blue-50 text-blue-700 border border-blue-200/70'
+                        }`}
+                      >
+                        <Icon size={20} />
+                      </div>
+                      <span
+                        className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${
+                          isOrange
+                            ? 'bg-orange-50 text-orange-700'
+                            : 'bg-blue-50 text-blue-700'
+                        }`}
+                      >
+                        {feature.tag}
+                      </span>
+                    </div>
+
+                    <h3 className="text-lg font-extrabold text-slate-900 mb-2.5">
+                      {feature.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      {feature.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Conversion CTA Strip */}
+          <div className="mt-14 bg-blue-950 rounded-3xl p-8 sm:p-10 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 border border-blue-800 shadow-xl">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-wider text-orange-400 mb-1">
+                Ready in Under 2 Minutes
+              </p>
+              <h3 className="text-2xl sm:text-3xl font-extrabold">
+                See your real-time P&L and lead recovery workspace in action.
+              </h3>
+              <p className="text-sm text-blue-100 mt-2">
+                Create your personal account, add your business details as a founder—or join your existing company team.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <Link
+                to="/login"
+                className="inline-flex justify-center items-center gap-2 px-6 py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm transition shadow-md"
+              >
+                Create Free Account <ArrowRight size={16} />
+              </Link>
+              <Link
+                to="/dashboard"
+                className="inline-flex justify-center items-center px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 font-semibold text-sm transition"
+              >
+                Explore Live Demo
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+            {/* Live Preview + Client Agreement Showcase */}
+      <section className="bg-white py-24 border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+            {/* Left 6 Cols: Image Card with Real-World Deal Context */}
+            <div className="lg:col-span-6">
+              <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+                <img
+                  src="/happy-african-american-bank-manager-shaking-hands-with-client-after-successful-agreement-office_637285-1150.avif"
+                  alt="Business advisor shaking hands with a client after closing a deal"
+                  className="w-full h-[380px] sm:h-[430px] object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
+                  <span className="inline-flex w-fit items-center px-3 py-1 rounded-full bg-orange-600 text-white text-[11px] font-bold uppercase tracking-wider mb-3">
+                    High-Ticket Conversions
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-extrabold leading-snug">
+                    Turn late-night inquiries into confirmed client agreements.
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-200 mt-1.5">
+                    Every lead is captured, qualified, and tracked alongside your live business margin.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right 6 Cols: Live Preview Card */}
+            <div className="lg:col-span-6">
+              <div className="bg-slate-950 rounded-3xl p-8 shadow-2xl border border-slate-800 text-white relative">
+                <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-orange-400">
+                      Live Workspace Preview
+                    </span>
+                    <h3 className="text-lg font-extrabold text-white mt-0.5">
+                      WhatsApp & DM Lead + P&L Stream
+                    </h3>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-700/30 border border-blue-600/40 text-blue-200 text-xs font-semibold">
+                    <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+                    Live Sync
+                  </span>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="bg-slate-900 rounded-2xl p-4 border border-slate-800">
+                    <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
+                      <span>Incoming Lead • 02:14 AM</span>
+                      <span className="text-orange-400 font-semibold">Auto-Qualified</span>
+                    </div>
+                    <p className="text-sm text-slate-100 font-medium">
+                      &ldquo;Hi, do you have slots for the ₦500,000 consultation retainer this week?&rdquo;
+                    </p>
+                  </div>
+
+                  <div className="bg-blue-950/80 rounded-2xl p-4 border border-blue-800/60">
+                    <div className="flex items-center justify-between text-xs text-blue-200 mb-1">
+                      <span className="font-semibold">Kerdizo Automation</span>
+                      <span>&lt; 15s response</span>
+                    </div>
+                    <p className="text-sm text-white">
+                      &ldquo;Yes—our next onboarding slot is open tomorrow. I&apos;ve logged your inquiry and sent the booking link.&rdquo;
+                    </p>
+                  </div>
+
+                  <div className="bg-slate-900 rounded-2xl p-4 border border-orange-500/30 flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-xs uppercase tracking-wider font-bold text-orange-400">
+                        P&L Trajectory Impact
+                      </p>
+                      <p className="text-sm font-bold text-white mt-0.5">
+                        Projected Net Margin: +68.4%
+                      </p>
+                    </div>
+                    <Link
+                      to="/dashboard"
+                      className="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition shrink-0"
+                    >
+                      Open App
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
     </div>
   );
 };
