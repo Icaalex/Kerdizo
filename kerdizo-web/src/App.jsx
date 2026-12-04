@@ -305,34 +305,404 @@ const Auth = () => {
 };
 
 // 4. Pricing Component
+// 4. Pricing Component (Multi-Tier + Billing Toggle + Feature Comparison Matrix)
 const Pricing = () => {
   const navigate = useNavigate();
-  
+  const [annualBilling, setAnnualBilling] = useState(true);
+  const [featureSearch, setFeatureSearch] = useState('');
+
+  const plans = [
+    {
+      id: 'starter',
+      name: 'Starter',
+      badge: 'Free to explore',
+      subtitle: 'For solo founders testing lead capture & basic ledger tracking.',
+      monthlyPrice: 0,
+      annualMonthlyPrice: 0,
+      ctaLabel: 'Start free',
+      ctaStyle: 'bg-slate-900 hover:bg-slate-800 text-white',
+      cardStyle: 'bg-white border-slate-200',
+      summaryTitle: 'Starter includes:',
+      summaryItems: [
+        'Up to 100 captured leads / mo',
+        'Real-time P&L trajectory banner',
+        'Manual revenue & expense ledger',
+        '1 workspace seat',
+      ],
+    },
+    {
+      id: 'growth',
+      name: 'Growth',
+      badge: 'Save 20% annually',
+      subtitle: 'For growing businesses recovering after-hours DMs and tracking margins.',
+      monthlyPrice: 18000,
+      annualMonthlyPrice: 14400,
+      ctaLabel: 'Choose Growth',
+      ctaStyle: 'bg-white hover:bg-slate-50 text-slate-900 border border-slate-300',
+      cardStyle: 'bg-white border-slate-200',
+      summaryTitle: 'Everything in Starter, plus:',
+      summaryItems: [
+        'Automated after-hours WhatsApp & IG replies',
+        'Lead recovery queue & status tracking',
+        'Weekly strategic business move alerts',
+        'Up to 3 team seats',
+      ],
+    },
+    {
+      id: 'pro',
+      name: 'Pro',
+      badge: 'Most Popular',
+      subtitle: 'Full access to automated follow-ups, P&L forecasting, and team workflows.',
+      monthlyPrice: 30000,
+      annualMonthlyPrice: 24000,
+      ctaLabel: 'Subscribe & Create Account',
+      ctaStyle: 'bg-orange-600 hover:bg-orange-700 text-white shadow-md',
+      cardStyle: 'bg-blue-950 text-white border-2 border-blue-700 shadow-xl',
+      summaryTitle: 'Everything in Growth, plus:',
+      summaryItems: [
+        'Unlimited automated WhatsApp & DM flows',
+        'Real-time margin & loss-drift forecasting',
+        'AI-guided strategic move recommendations',
+        'Up to 10 team seats & role access',
+      ],
+    },
+    {
+      id: 'enterprise',
+      name: 'Enterprise',
+      badge: 'Custom scale',
+      subtitle: 'For multi-branch operations needing custom webhooks & dedicated support.',
+      monthlyPrice: 75000,
+      annualMonthlyPrice: 60000,
+      ctaLabel: 'Talk to Founders',
+      ctaStyle: 'bg-blue-700 hover:bg-blue-800 text-white',
+      cardStyle: 'bg-white border-slate-200',
+      summaryTitle: 'Everything in Pro, plus:',
+      summaryItems: [
+        'Unlimited team seats & custom permissions',
+        'Event Grid & SignalR real-time webhook hooks',
+        'Priority onboarding & custom reporting',
+        'Dedicated founder & engineering support',
+      ],
+    },
+  ];
+
+  const comparisonCategories = [
+    {
+      category: 'Plan & Workspace Limits',
+      rows: [
+        {
+          feature: 'Team seats included',
+          starter: '1 seat',
+          growth: 'Up to 3 seats',
+          pro: 'Up to 10 seats',
+          enterprise: 'Unlimited seats',
+        },
+        {
+          feature: 'Founder business onboarding & team join flow',
+          starter: true,
+          growth: true,
+          pro: true,
+          enterprise: true,
+        },
+        {
+          feature: 'Monthly automation & recovery credits',
+          starter: '500 credits',
+          growth: '2,500 credits',
+          pro: '10,000 credits',
+          enterprise: '25,000+ credits',
+        },
+      ],
+    },
+    {
+      category: 'Lead Recovery & Messaging',
+      rows: [
+        {
+          feature: 'After-hours WhatsApp & Instagram DM qualification',
+          starter: 'Basic',
+          growth: true,
+          pro: true,
+          enterprise: true,
+        },
+        {
+          feature: 'Lead recovery pipeline & status progression',
+          starter: false,
+          growth: true,
+          pro: true,
+          enterprise: true,
+        },
+        {
+          feature: 'Instant real-time event & live dashboard sync',
+          starter: false,
+          growth: 'Standard',
+          pro: true,
+          enterprise: 'Priority',
+        },
+      ],
+    },
+    {
+      category: 'P&L Intelligence & Strategic Moves',
+      rows: [
+        {
+          feature: 'Real-time revenue, expense & net margin tracking',
+          starter: true,
+          growth: true,
+          pro: true,
+          enterprise: true,
+        },
+        {
+          feature: 'Profit/loss trajectory & expense drift alerts',
+          starter: false,
+          growth: true,
+          pro: true,
+          enterprise: true,
+        },
+        {
+          feature: 'AI-driven strategic business move recommendations',
+          starter: false,
+          growth: false,
+          pro: true,
+          enterprise: true,
+        },
+      ],
+    },
+  ];
+
+  const filteredCategories = comparisonCategories
+    .map((group) => ({
+      ...group,
+      rows: group.rows.filter(
+        (r) =>
+          r.feature.toLowerCase().includes(featureSearch.toLowerCase()) ||
+          group.category.toLowerCase().includes(featureSearch.toLowerCase())
+      ),
+    }))
+    .filter((group) => group.rows.length > 0);
+
+  const renderCellValue = (val, isDark = false) => {
+    if (val === true) {
+      return (
+        <CheckCircle2
+          className={`h-5 w-5 mx-auto ${isDark ? 'text-orange-400' : 'text-blue-700'}`}
+        />
+      );
+    }
+    if (val === false) {
+      return <span className="text-slate-400 font-semibold">—</span>;
+    }
+    return <span className="text-xs font-semibold">{val}</span>;
+  };
+
   return (
-    <div className="bg-slate-50 min-h-[80vh] py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8 text-center">
-        <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">Simple, transparent pricing.</h2>
-        <p className="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">Stop losing high-ticket leads. One standard plan for full access to the WhatsApp automation suite.</p>
-        
-        <div className="mt-16 mx-auto max-w-lg bg-white rounded-3xl shadow-xl ring-1 ring-slate-200 overflow-hidden">
-          <div className="p-8 sm:p-10">
-            <h3 className="text-2xl font-semibold text-blue-700">Pro Plan</h3>
-            <div className="mt-4 flex items-baseline text-5xl font-extrabold text-slate-900 justify-center">
-              ₦30,000
-              <span className="ml-1 text-xl font-medium text-slate-500">/mo</span>
-            </div>
-            <p className="mt-6 text-slate-600 text-left">Full access to Kerdizo automated WhatsApp follow-ups, ROI dashboard, and technical support.</p>
-            <ul className="mt-8 space-y-4 text-sm leading-6 text-slate-600 text-left mb-8">
-              <li className="flex gap-x-3"><CheckCircle2 className="h-5 w-5 flex-none text-blue-600" /> Unlimited automated WhatsApp replies</li>
-              <li className="flex gap-x-3"><CheckCircle2 className="h-5 w-5 flex-none text-blue-600" /> Lead recovery analytics dashboard</li>
-              <li className="flex gap-x-3"><CheckCircle2 className="h-5 w-5 flex-none text-blue-600" /> Secure subscription billing via PayPal</li>
-            </ul>
-            
-            <button onClick={() => navigate('/login')} className="w-full bg-[#0070ba] hover:bg-[#003087] text-white font-bold py-3.5 px-4 rounded-lg transition shadow-sm">
-              Subscribe & Create Account
+    <div className="bg-slate-50 min-h-screen py-16 sm:py-24 text-slate-900">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-20">
+
+        {/* Header & Billing Toggle */}
+        <div className="text-center max-w-3xl mx-auto">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4">
+            Kerdizo B2B Plans
+          </span>
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+            Simple, transparent pricing.
+          </h1>
+          <p className="mt-4 text-base sm:text-lg text-slate-600">
+            Stop losing high-ticket leads after hours. Pick the plan that fits your team and real-time P&amp;L needs.
+          </p>
+
+          {/* Monthly / Annual Switch */}
+          <div className="mt-8 inline-flex items-center gap-3 bg-white border border-slate-200 rounded-full px-4 py-2 shadow-2xs">
+            <span className={`text-xs font-bold ${!annualBilling ? 'text-blue-700' : 'text-slate-500'}`}>
+              Monthly
+            </span>
+            <button
+              type="button"
+              onClick={() => setAnnualBilling((prev) => !prev)}
+              aria-label="Toggle annual billing"
+              className={`w-12 h-6 rounded-full p-1 transition ${
+                annualBilling ? 'bg-blue-700' : 'bg-slate-300'
+              }`}
+            >
+              <div
+                className={`w-4 h-4 rounded-full bg-white transition-transform ${
+                  annualBilling ? 'translate-x-6' : 'translate-x-0'
+                }`}
+              />
             </button>
+            <span className={`text-xs font-bold ${annualBilling ? 'text-blue-700' : 'text-slate-500'}`}>
+              Billed annually
+            </span>
+            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-700">
+              Save 20%
+            </span>
           </div>
         </div>
+
+        {/* 4-Column Plan Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+          {plans.map((plan) => {
+            const isPro = plan.id === 'pro';
+            const displayPrice = annualBilling ? plan.annualMonthlyPrice : plan.monthlyPrice;
+
+            return (
+              <div
+                key={plan.id}
+                className={`rounded-3xl p-7 border flex flex-col justify-between transition ${plan.cardStyle}`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <h2 className={`text-xl font-extrabold ${isPro ? 'text-white' : 'text-blue-700'}`}>
+                      {plan.name}
+                    </h2>
+                    <span
+                      className={`text-[11px] font-bold px-2.5 py-1 rounded-full ${
+                        isPro
+                          ? 'bg-orange-600 text-white'
+                          : 'bg-orange-50 text-orange-700 border border-orange-200'
+                      }`}
+                    >
+                      {plan.badge}
+                    </span>
+                  </div>
+
+                  <p className={`text-xs leading-relaxed mb-5 ${isPro ? 'text-blue-100' : 'text-slate-600'}`}>
+                    {plan.subtitle}
+                  </p>
+
+                  <div className="mb-6 pb-6 border-b border-current/10">
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-3xl sm:text-4xl font-extrabold">
+                        ₦{displayPrice.toLocaleString()}
+                      </span>
+                      <span className={`text-xs font-medium ${isPro ? 'text-blue-200' : 'text-slate-500'}`}>
+                        /mo
+                      </span>
+                    </div>
+                    {annualBilling && plan.monthlyPrice > 0 && (
+                      <p className={`text-[11px] mt-1 ${isPro ? 'text-orange-300' : 'text-slate-500'}`}>
+                        Billed annually (vs ₦{plan.monthlyPrice.toLocaleString()}/mo monthly)
+                      </p>
+                    )}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => navigate(plan.id === 'enterprise' ? '/contact' : '/login')}
+                    className={`w-full py-3 px-4 rounded-xl text-sm font-bold transition mb-6 ${plan.ctaStyle}`}
+                  >
+                    {plan.ctaLabel}
+                  </button>
+
+                  <p className={`text-xs font-bold uppercase tracking-wider mb-3 ${isPro ? 'text-orange-300' : 'text-slate-800'}`}>
+                    {plan.summaryTitle}
+                  </p>
+                  <ul className="space-y-2.5 text-xs">
+                    {plan.summaryItems.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <CheckCircle2
+                          className={`h-4 w-4 shrink-0 mt-0.5 ${
+                            isPro ? 'text-orange-400' : 'text-blue-700'
+                          }`}
+                        />
+                        <span className={isPro ? 'text-blue-50' : 'text-slate-600'}>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Simple & Predictable Credits Block */}
+        <div className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-2xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-5 space-y-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+              How Kerdizo Credits Work
+            </span>
+            <h3 className="text-2xl font-extrabold text-slate-900">
+              Built to be simple and predictable.
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Automated WhatsApp/DM replies, qualification checks, and live event triggers draw from your plan&apos;s monthly credit pool with clear visibility.
+            </p>
+          </div>
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="rounded-2xl bg-blue-50/70 border border-blue-100 p-5">
+              <p className="text-sm font-extrabold text-blue-900">Simple</p>
+              <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Credits apply automatically to high-intent lead responses and real-time P&amp;L sync events—no complex add-on meters.
+              </p>
+            </div>
+            <div className="rounded-2xl bg-orange-50/70 border border-orange-100 p-5">
+              <p className="text-sm font-extrabold text-orange-900">Predictable</p>
+              <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                See your exact monthly allowance upfront and upgrade cleanly as your lead volume and team grow.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Compare Features Across Plans Matrix */}
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-2xs space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h3 className="text-2xl font-extrabold text-slate-900">Compare features across plans</h3>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Filter capabilities by name or category to see what fits your business stage.
+              </p>
+            </div>
+            <input
+              type="text"
+              placeholder="Search features (e.g. WhatsApp, P&L, seats)..."
+              value={featureSearch}
+              onChange={(e) => setFeatureSearch(e.target.value)}
+              className="w-full sm:w-72 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs sm:text-sm focus:bg-white focus:border-blue-700 focus:outline-none"
+            />
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                  <th className="py-3.5 pr-4 font-bold">Capability</th>
+                  <th className="py-3.5 px-3 text-center font-bold">Starter</th>
+                  <th className="py-3.5 px-3 text-center font-bold">Growth</th>
+                  <th className="py-3.5 px-3 text-center font-bold text-blue-700 bg-blue-50/60 rounded-t-xl">
+                    Pro
+                  </th>
+                  <th className="py-3.5 px-3 text-center font-bold">Enterprise</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {filteredCategories.map((group) => (
+                  <>
+                    <tr key={group.category} className="bg-slate-50/90">
+                      <td
+                        colSpan={5}
+                        className="py-2.5 px-3 text-xs font-extrabold uppercase tracking-wider text-slate-800"
+                      >
+                        {group.category}
+                      </td>
+                    </tr>
+                    {group.rows.map((row) => (
+                      <tr key={row.feature} className="hover:bg-slate-50/60">
+                        <td className="py-3.5 pr-4 text-xs sm:text-sm font-medium text-slate-700">
+                          {row.feature}
+                        </td>
+                        <td className="py-3.5 px-3 text-center">{renderCellValue(row.starter)}</td>
+                        <td className="py-3.5 px-3 text-center">{renderCellValue(row.growth)}</td>
+                        <td className="py-3.5 px-3 text-center bg-blue-50/40 font-semibold">
+                          {renderCellValue(row.pro)}
+                        </td>
+                        <td className="py-3.5 px-3 text-center">{renderCellValue(row.enterprise)}</td>
+                      </tr>
+                    ))}
+                  </>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
       </div>
     </div>
   );
@@ -830,7 +1200,7 @@ const Contact = () => {
       <p className="text-lg text-slate-600 mb-4">Have questions about the Kerdizo pilot program or enterprise rollout? Reach out directly to our team.</p>
       <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 mt-8 space-y-4">
         <p className="text-slate-700 font-medium"><strong>Direct Email:</strong> founders@getkerdizo.com</p>
-        <p className="text-slate-700 font-medium"><strong>Office Location:</strong> Wuse, Abuja / Nsukka, Nigeria</p>
+        <p className="text-slate-700 font-medium"><strong>Office Location:</strong> Gwarinpa, Abuja / Nsukka, Nigeria</p>
       </div>
     </div>
   );
